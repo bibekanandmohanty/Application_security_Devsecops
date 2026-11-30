@@ -1,0 +1,1 @@
+{"vulnerabilities":[{"id":"SAMPLE-TEST-001","title":"Sample test fixture (not a real scan)","severity":"critical","packageName":"demo","version":"1.0.0","fixedIn":["1.0.1"]}]}

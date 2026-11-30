@@ -1,0 +1,15 @@
+// Secondary reference: same stages as GitHub Actions. Agent needs docker, snyk, checkov, trufflehog.
+// Credentials come from the Jenkins credential store, never inline.
+pipeline {
+  agent any
+  environment { SNYK_TOKEN = credentials('snyk-token') }
+  stages {
+    stage('Secrets')   { steps { sh 'trufflehog git file://. --only-verified --fail' } }
+    stage('SCA')       { steps { sh 'cd application && npm install --ignore-scripts && snyk test --severity-threshold=critical' } }
+    stage('Test')      { steps { sh 'cd application && npm test' } }
+    stage('Container') { steps { sh 'bash container-security/scripts/scan.sh' } }
+    stage('IaC')       { steps { sh 'checkov -d iac/terraform --hard-fail-on CRITICAL' } }
+    stage('DAST')      { steps { sh 'bash scripts/run-zap-baseline.sh' } }
+  }
+  post { always { archiveArtifacts artifacts: 'reports/**', allowEmptyArchive: true } }
+}

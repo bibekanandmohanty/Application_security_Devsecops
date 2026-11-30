@@ -1,0 +1,5 @@
+directory:
+  - iac/terraform
+framework:
+  - terraform
+compact: true

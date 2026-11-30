@@ -1,0 +1,2 @@
+{"project":"SEC","issue_type":"Bug","default_assignee":"REPLACE_WITH_ACCOUNT_ID",
+ "ownership":[{"match":"application/src","assignee":"REPLACE_DEV_ACCOUNT_ID"},{"match":"iac/terraform","assignee":"REPLACE_DEVOPS_ACCOUNT_ID"}]}

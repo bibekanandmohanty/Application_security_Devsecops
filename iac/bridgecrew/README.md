@@ -1,0 +1,1 @@
+Bridgecrew was acquired by Palo Alto Networks and is now part of Prisma Cloud (Code Security). Checkov remains open source (Apache-2.0). Dashboards, repo integration and central policy management are commercial platform features. Verify current branding and licensing in official docs before presenting.

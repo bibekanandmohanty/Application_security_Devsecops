@@ -1,0 +1,7 @@
+node_modules/
+.terraform/
+*.tfstate*
+.env
+reports/*
+!reports/.gitkeep
+jira-integration/config.json
